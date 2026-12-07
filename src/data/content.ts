@@ -103,7 +103,6 @@ export const navigation: NavLink[] = [
 ];
 
 export const hero = {
-  eyebrow: "Full-Stack Developer",
   headline: "Hi, I'm Nipuna Sachintha. I build and deploy web applications.",
   subheading:
     "IT graduate from Sri Lanka. I enjoy turning ideas into reliable products, from writing the code to deploying and maintaining it.",
@@ -302,7 +301,6 @@ export const education: EducationItem[] = [
 ];
 
 export const contact = {
-  eyebrow: "Contact",
   heading: "Let's work together",
   text: "I'm open to entry-level IT and software roles, freelance projects, and collaboration. Send me a message and I'll get back to you.",
 };

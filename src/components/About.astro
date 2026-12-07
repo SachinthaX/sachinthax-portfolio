@@ -3,19 +3,17 @@ import type { LanguageItem } from "../data/content";
 
 interface Props {
   id: string;
-  eyebrow?: string;
   heading: string;
   paragraphs: string[];
   languages: LanguageItem[];
 }
 
-const { id, eyebrow, heading, paragraphs, languages } = Astro.props;
+const { id, heading, paragraphs, languages } = Astro.props;
 ---
 
 <section id={id} class="section" aria-labelledby="about-heading">
   <div class="container about-grid">
     <div class="section-header about-header">
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h2 id="about-heading" class="section-title">
         {heading}
       </h2>
@@ -48,7 +46,7 @@ const { id, eyebrow, heading, paragraphs, languages } = Astro.props;
 <style>
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 2fr);
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, var(--prose-max));
     gap: var(--space-12);
     align-items: center;
   }

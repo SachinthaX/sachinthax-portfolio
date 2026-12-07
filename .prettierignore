@@ -1,4 +1,6 @@
+.agent/
 .astro/
+.impeccable/
 dist/
 docs/
 node_modules/

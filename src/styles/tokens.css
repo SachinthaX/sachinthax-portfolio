@@ -14,7 +14,7 @@
 
   /* Layout & radii */
   --container-max: 1100px;
-  --prose-max: 720px;
+  --prose-max: 64ch;
   --nav-height: 64px;
   --radius-card: 12px;
   --radius-control: 8px;

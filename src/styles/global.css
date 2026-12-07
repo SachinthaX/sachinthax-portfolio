@@ -6,6 +6,7 @@
 
 html {
   scroll-padding-top: calc(var(--nav-height) + var(--space-6));
+  caret-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -125,8 +126,14 @@ html:not(.js) .js-only {
   max-width: var(--prose-max);
 }
 
+.prose p,
+.prose li {
+  text-wrap: pretty;
+}
+
 .section {
-  padding-block: var(--space-16);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
   border-top: 1px solid var(--border);
 }
 
@@ -138,22 +145,13 @@ html:not(.js) .js-only {
   margin-bottom: var(--space-8);
 }
 
-.eyebrow {
-  margin-bottom: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .section-title {
   margin-bottom: 0;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .section-header .section-title {

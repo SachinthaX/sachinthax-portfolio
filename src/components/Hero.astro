@@ -5,7 +5,6 @@ import Icon from "./Icon.astro";
 import type { CtaLink, Identity } from "../data/content";
 
 interface Props {
-  eyebrow: string;
   headline: string;
   subheading: string;
   primaryCta: CtaLink;
@@ -16,7 +15,6 @@ interface Props {
 }
 
 const {
-  eyebrow,
   headline,
   subheading,
   primaryCta,
@@ -37,7 +35,6 @@ const restLine = hasGreetingSplit
 <section id="home" class="section hero-section" aria-labelledby="hero-heading">
   <div class="container hero-grid">
     <div class="hero-main">
-      <p class="eyebrow">{eyebrow}</p>
       <h1 id="hero-heading" class="hero-title">
         <span class="hero-greeting">{greetingLine}</span>
         {restLine && <span class="hero-rest"> {restLine}</span>}
@@ -102,7 +99,7 @@ const restLine = hasGreetingSplit
         />
         <div class="hero-identity">
           <p class="hero-name">{identity.name}</p>
-          <p class="hero-meta">{identity.descriptor}</p>
+          <p class="hero-meta">{identity.role}</p>
           <p class="hero-location">{identity.location}</p>
         </div>
       </div>
@@ -130,7 +127,8 @@ const restLine = hasGreetingSplit
 
 <style>
   .hero-section {
-    padding-block: var(--space-16) var(--space-16);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
   }
 
   .hero-grid {
@@ -150,6 +148,7 @@ const restLine = hasGreetingSplit
     font-weight: 700;
     line-height: 1.14;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   .hero-greeting {
@@ -167,6 +166,7 @@ const restLine = hasGreetingSplit
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--muted);
+    text-wrap: pretty;
   }
 
   .hero-actions {

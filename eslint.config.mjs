@@ -5,7 +5,14 @@ import eslintPluginAstro from "eslint-plugin-astro";
 
 export default [
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**", "docs/**"],
+    ignores: [
+      ".agent/**",
+      ".astro/**",
+      ".impeccable/**",
+      "dist/**",
+      "docs/**",
+      "node_modules/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

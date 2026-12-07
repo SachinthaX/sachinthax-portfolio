@@ -23,9 +23,8 @@ const rootLinks = navigation.map((item) => ({
   >
     <div class="container">
       <div class="card prose not-found-card">
-        <p class="eyebrow">404</p>
         <h1 id="not-found-heading" class="not-found-title">
-          Page not found
+          404 — Page not found
         </h1>
         <p class="not-found-text">
           The page you are looking for does not exist or may have moved.
@@ -40,7 +39,8 @@ const rootLinks = navigation.map((item) => ({
 
 <style>
   .not-found-section {
-    padding-block: var(--space-20);
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
   }
 
   .not-found-card {
@@ -52,10 +52,12 @@ const rootLinks = navigation.map((item) => ({
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   .not-found-text {
     margin-bottom: var(--space-6);
     color: var(--muted);
+    text-wrap: pretty;
   }
 </style>
