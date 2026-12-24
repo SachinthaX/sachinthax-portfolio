@@ -10,27 +10,24 @@ interface Props {
 const { id, heading, items } = Astro.props;
 ---
 
-<section id={id} class="section" aria-labelledby="experience-heading">
+<section id={id} class="band" aria-labelledby="experience-heading">
   <div class="container">
-    <div class="section-header">
-      <h2 id="experience-heading" class="section-title">
+    <div class="section-head">
+      <h2 id="experience-heading" class="section-heading">
         {heading}
       </h2>
     </div>
 
-    <div class="timeline">
+    <div class="ledger">
       {items.map((item) => (
-        <article class="card timeline-card">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <div class="timeline-header">
-            <div>
-              <h3 class="timeline-role">{item.role}</h3>
-              <p class="timeline-company">{item.company}</p>
-            </div>
-            <span class="chip timeline-period">{item.period}</span>
+        <article class="ledger-entry">
+          <div class="ledger-meta">
+            <h3 class="ledger-role">{item.role}</h3>
+            <p class="ledger-company">{item.company}</p>
+            <p class="ledger-period tabular">{item.period}</p>
           </div>
 
-          <ul class="timeline-bullets prose">
+          <ul class="ledger-bullets">
             {item.bullets.map((bullet) => (
               <li>{bullet}</li>
             ))}
@@ -42,75 +39,81 @@ const { id, heading, items } = Astro.props;
 </section>
 
 <style>
-  .timeline {
-    position: relative;
-    display: grid;
-    gap: var(--space-6);
-    padding-left: var(--space-6);
-    border-left: 1px solid var(--border);
+  .ledger {
+    border-top: 1px solid var(--rule);
   }
 
-  .timeline-card {
-    position: relative;
+  .ledger-entry {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.52fr) minmax(0, 1fr);
+    gap: var(--space-6) clamp(2.5rem, 4.5vw, 4rem);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger-meta {
     min-width: 0;
   }
 
-  .timeline-marker {
-    position: absolute;
-    left: calc(-1 * var(--space-6) - 6px);
-    top: var(--space-6);
-    width: 11px;
-    height: 11px;
-    border-radius: var(--radius-pill);
-    background-color: var(--accent);
-    border: 2px solid var(--bg);
-  }
-
-  .timeline-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-4);
-    margin-bottom: var(--space-4);
-  }
-
-  .timeline-role {
-    margin-bottom: var(--space-1);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.3;
+  .ledger-role {
+    margin-bottom: var(--space-2);
+    font-size: clamp(1.1875rem, 1.75vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  .timeline-company {
-    margin-bottom: 0;
-    font-size: 0.9375rem;
+  .ledger-company {
+    margin-bottom: var(--space-2);
+    font-size: 1rem;
     font-weight: 600;
     color: var(--accent);
   }
 
-  .timeline-period {
-    flex-shrink: 0;
+  .ledger-period {
+    margin-bottom: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
   }
 
-  .timeline-bullets {
+  .ledger-bullets {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    list-style: none;
     margin: 0;
-    padding-left: var(--space-4);
-    color: var(--muted);
-    font-size: 0.96875rem;
-    line-height: 1.65;
+    padding: 0;
+    color: var(--ink-secondary);
+    font-size: 1.03125rem;
+    line-height: 1.68;
   }
 
-  @media (max-width: 480px) {
-    .timeline {
-      padding-left: var(--space-4);
+  .ledger-bullets li {
+    position: relative;
+    padding-left: var(--space-6);
+    text-wrap: pretty;
+  }
+
+  .ledger-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.82em;
+    width: 12px;
+    height: 1.5px;
+    background-color: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .ledger-entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      padding-block: var(--space-6);
     }
 
-    .timeline-marker {
-      left: calc(-1 * var(--space-4) - 6px);
+    .ledger-bullets {
+      max-width: 68ch;
     }
   }
 </style>

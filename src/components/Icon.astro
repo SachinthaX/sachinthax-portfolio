@@ -1,6 +1,17 @@
 ---
 export type IconName =
-  "github" | "linkedin" | "mail" | "sun" | "moon" | "menu" | "close";
+  | "github"
+  | "linkedin"
+  | "mail"
+  | "sun"
+  | "moon"
+  | "menu"
+  | "close"
+  | "arrow-down"
+  | "arrow-up"
+  | "arrow-up-right"
+  | "copy"
+  | "check";
 
 interface Props {
   name: IconName;
@@ -8,7 +19,7 @@ interface Props {
   class?: string;
 }
 
-const { name, size = 20, class: className } = Astro.props;
+const { name, size = 18, class: className } = Astro.props;
 ---
 
 {name === "github" && (
@@ -44,7 +55,7 @@ const { name, size = 20, class: className } = Astro.props;
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -62,7 +73,7 @@ const { name, size = 20, class: className } = Astro.props;
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -87,7 +98,7 @@ const { name, size = 20, class: className } = Astro.props;
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -104,19 +115,109 @@ const { name, size = 20, class: className } = Astro.props;
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
     class={className}
   >
-    <line x1="4" x2="20" y1="6" y2="6" />
+    <line x1="4" x2="20" y1="7" y2="7" />
     <line x1="4" x2="20" y1="12" y2="12" />
-    <line x1="4" x2="20" y1="18" y2="18" />
+    <line x1="4" x2="20" y1="17" y2="17" />
   </svg>
 )}
 
 {name === "close" && (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+  >
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </svg>
+)}
+
+{name === "arrow-down" && (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+  >
+    <path d="M12 5v14" />
+    <path d="m19 12-7 7-7-7" />
+  </svg>
+)}
+
+{name === "arrow-up" && (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+  >
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+)}
+
+{name === "arrow-up-right" && (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+  >
+    <path d="M7 17 17 7" />
+    <path d="M7 7h10v10" />
+  </svg>
+)}
+
+{name === "copy" && (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+  >
+    <rect width="13" height="13" x="9" y="9" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+)}
+
+{name === "check" && (
   <svg
     width={size}
     height={size}
@@ -129,7 +230,6 @@ const { name, size = 20, class: className } = Astro.props;
     aria-hidden="true"
     class={className}
   >
-    <path d="M18 6 6 18" />
-    <path d="m6 6 12 12" />
+    <path d="M20 6 9 17l-5-5" />
   </svg>
 )}

@@ -10,26 +10,30 @@ interface Props {
 const { id, heading, items } = Astro.props;
 ---
 
-<section id={id} class="section" aria-labelledby="projects-heading">
+<section id={id} class="band band-projects" aria-labelledby="projects-heading">
   <div class="container">
-    <div class="section-header">
-      <h2 id="projects-heading" class="section-title">
+    <div class="section-head">
+      <h2 id="projects-heading" class="section-heading">
         {heading}
       </h2>
     </div>
 
-    <div class="projects-grid">
+    <div class="dossier-list">
       {items.map((project) => (
-        <article class="card card-interactive project-card">
-          <p class="project-subtitle">{project.subtitle}</p>
-          <h3 class="project-title">{project.title}</h3>
-          <p class="project-description">{project.description}</p>
+        <article class="dossier-row">
+          <div class="dossier-identity">
+            <h3 class="dossier-title">{project.title}</h3>
+            <p class="dossier-subtitle">{project.subtitle}</p>
+          </div>
+
+          <p class="dossier-description">{project.description}</p>
+
           <ul
-            class="chip-list"
+            class="stack-list"
             aria-label={`Technologies used in ${project.title}`}
           >
             {project.tech.map((tag) => (
-              <li class="chip">{tag}</li>
+              <li class="stack-token">{tag}</li>
             ))}
           </ul>
         </article>
@@ -39,54 +43,106 @@ const { id, heading, items } = Astro.props;
 </section>
 
 <style>
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+  .band-projects {
+    background-color: var(--bg-elevated);
   }
 
-  .project-card {
-    display: flex;
-    flex-direction: column;
+  .dossier-list {
+    border-top: 1px solid var(--rule);
+  }
+
+  .dossier-row {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 1.55fr) minmax(
+        200px,
+        1fr
+      );
+    align-items: start;
+    gap: var(--space-5) var(--space-10);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dossier-row {
+      transition: background-color var(--duration-base) var(--ease-out-expo);
+    }
+  }
+
+  @media (hover: hover) and (min-width: 768px) {
+    .dossier-row:hover {
+      background-color: var(--bg);
+      padding-inline: var(--space-4);
+      margin-inline: calc(-1 * var(--space-4));
+    }
+  }
+
+  .dossier-identity {
     min-width: 0;
   }
 
-  .project-subtitle {
+  .dossier-title {
     margin-bottom: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: clamp(1.25rem, 1.95vw, 1.5625rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .dossier-subtitle {
+    margin-bottom: 0;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--accent);
   }
 
-  .project-title {
-    margin-bottom: var(--space-3);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    line-height: 1.3;
-    text-wrap: balance;
-  }
-
-  .project-description {
-    margin-bottom: var(--space-6);
-    font-size: 0.96875rem;
-    line-height: 1.65;
-    color: var(--muted);
+  .dossier-description {
+    margin-bottom: 0;
+    font-size: 1.03125rem;
+    line-height: 1.66;
+    color: var(--ink-secondary);
     text-wrap: pretty;
   }
 
-  .chip-list {
+  .stack-list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     list-style: none;
-    margin: auto 0 0;
+    margin: 0;
     padding: 0;
   }
 
-  @media (max-width: 767px) {
-    .projects-grid {
+  .stack-token {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sharp);
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    line-height: 1.35;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 980px) {
+    .dossier-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-5) var(--space-8);
+    }
+
+    .stack-list {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dossier-row {
       grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding-block: var(--space-6);
     }
   }
 </style>
