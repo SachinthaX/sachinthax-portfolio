@@ -1,13 +1,22 @@
 ---
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
-import interLatinWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import jetbrainsMonoLatinWoff2 from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/geist-mono";
+import bricolageLatinWoff2 from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import sourceSansLatinWoff2 from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
+import geistMonoLatinWoff2 from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { identity, navigation, siteMeta, type NavLink } from "../data/content";
+import {
+  about,
+  identity,
+  navigation,
+  siteMeta,
+  skillGroups,
+  type NavLink,
+} from "../data/content";
 
 interface Props {
   title?: string;
@@ -19,6 +28,7 @@ interface Props {
   includePersonSchema?: boolean;
   brandHref?: string;
   navLinks?: NavLink[];
+  showBackToTop?: boolean;
 }
 
 const {
@@ -31,6 +41,7 @@ const {
   includePersonSchema = true,
   brandHref = "#home",
   navLinks = navigation,
+  showBackToTop = true,
 } = Astro.props;
 
 const absoluteOgImage = ogImage.startsWith("http")
@@ -41,20 +52,48 @@ const [locality, countryName] = identity.location
   .split(",")
   .map((s) => s.trim());
 
-const personSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: identity.name,
-  alternateName: identity.handle,
-  jobTitle: identity.role,
-  url: identity.siteUrl,
-  email: `mailto:${identity.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: locality,
-    addressCountry: countryName === "Sri Lanka" ? "LK" : countryName,
-  },
-  sameAs: [identity.github, identity.linkedin],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${identity.siteUrl}#website`,
+      url: identity.siteUrl,
+      name: siteMeta.siteName,
+      description: siteMeta.description,
+      inLanguage: "en",
+      author: { "@id": `${identity.siteUrl}#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${identity.siteUrl}#profilepage`,
+      url: identity.siteUrl,
+      name: siteMeta.title,
+      description: siteMeta.description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${identity.siteUrl}#website` },
+      mainEntity: { "@id": `${identity.siteUrl}#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${identity.siteUrl}#person`,
+      name: identity.name,
+      alternateName: identity.handle,
+      jobTitle: identity.role,
+      description: siteMeta.description,
+      url: identity.siteUrl,
+      image: absoluteOgImage,
+      email: `mailto:${identity.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: locality,
+        addressCountry: countryName === "Sri Lanka" ? "LK" : countryName,
+      },
+      knowsLanguage: about.languages.map((lang) => lang.name),
+      knowsAbout: skillGroups.flatMap((group) => group.items),
+      sameAs: [identity.github, identity.linkedin],
+    },
+  ],
 };
 ---
 
@@ -69,7 +108,7 @@ const personSchema = {
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
-        let theme = null;
+        let theme = "light";
         try {
           const saved = localStorage.getItem("theme");
           if (saved === "dark" || saved === "light") {
@@ -78,44 +117,53 @@ const personSchema = {
         } catch {
           // Ignore storage access errors
         }
-        if (!theme) {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
-        }
         root.dataset.theme = theme;
       })();
     </script>
 
     <link
       rel="preload"
-      href={interLatinWoff2}
+      href={bricolageLatinWoff2}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={jetbrainsMonoLatinWoff2}
+      href={sourceSansLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={geistMonoLatinWoff2}
       as="font"
       type="font/woff2"
       crossorigin
     />
 
     <link rel="icon" type="image/svg+xml" href={siteMeta.favicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonical} />
 
     <meta name="description" content={description} />
     <meta name="author" content={identity.name} />
-    <meta name="theme-color" content="#0b0f14" />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={siteMeta.siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
@@ -124,11 +172,12 @@ const personSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     {includePersonSchema && (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(personSchema)}
+        set:html={JSON.stringify(structuredData)}
       />
     )}
   </head>
@@ -137,12 +186,22 @@ const personSchema = {
       Skip to main content
     </a>
 
-    <Navbar brandName={identity.name} brandHref={brandHref} links={navLinks} />
+    <Navbar
+      brandName={identity.name}
+      brandHandle={identity.handle}
+      brandHref={brandHref}
+      links={navLinks}
+    />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer ownerName={identity.name} />
+    <Footer
+      ownerName={identity.name}
+      location={identity.location}
+      showBackToTop={showBackToTop}
+      topHref={brandHref}
+    />
   </body>
 </html>

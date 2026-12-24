@@ -1,38 +1,90 @@
 ---
+import Icon from "./Icon.astro";
+
 interface Props {
   ownerName: string;
+  location: string;
+  showBackToTop?: boolean;
+  topHref?: string;
 }
 
-const { ownerName } = Astro.props;
+const {
+  ownerName,
+  location,
+  showBackToTop = true,
+  topHref = "#home",
+} = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer band-inverse">
   <div class="container footer-inner">
-    <p>
+    <p class="footer-copy tabular">
       © {currentYear} {ownerName}
     </p>
+    <p class="footer-meta">{location}</p>
+    {showBackToTop && (
+      <a href={topHref} class="footer-top">
+        <span>Back to top</span>
+        <Icon name="arrow-up" size={15} />
+      </a>
+    )}
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    padding-block: var(--space-8);
+    border-top: 1px solid var(--inverse-rule);
+    padding-block: var(--space-6);
   }
 
   .footer-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    text-align: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
   }
 
-  .footer-inner p {
+  .footer-copy,
+  .footer-meta {
     margin: 0;
+    font-size: 0.875rem;
+    color: var(--inverse-secondary);
+  }
+
+  .footer-meta {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--muted);
+    color: var(--inverse-muted);
+  }
+
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--inverse-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-top {
+      transition: color var(--duration-fast) var(--ease-out-expo);
+    }
+  }
+
+  @media (hover: hover) {
+    .footer-top:hover {
+      color: var(--inverse-accent);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>

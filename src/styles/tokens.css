@@ -1,60 +1,103 @@
 :root {
-  color-scheme: dark light;
+  color-scheme: light dark;
 
-  /* Spacing scale (4/8px base) */
+  /* Spacing scale (4px / 8px architectural rhythm) */
   --space-1: 0.25rem; /* 4px */
   --space-2: 0.5rem; /* 8px */
   --space-3: 0.75rem; /* 12px */
   --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
   --space-6: 1.5rem; /* 24px */
   --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
   --space-12: 3rem; /* 48px */
   --space-16: 4rem; /* 64px */
   --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
 
-  /* Layout & radii */
-  --container-max: 1100px;
-  --prose-max: 64ch;
-  --nav-height: 64px;
-  --radius-card: 12px;
-  --radius-control: 8px;
+  /* Layout & geometry */
+  --container-max: 1160px;
+  --prose-max: 66ch;
+  --nav-height: 66px;
+  --radius-sharp: 2px;
+  --radius-frame: 4px;
+  --radius-control: 4px;
   --radius-pill: 999px;
 
   /* Typography */
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui,
+    -apple-system, sans-serif;
+  --font-sans:
+    "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system,
+    sans-serif;
   --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+    "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 560ms;
 }
 
-/* Default / Dark theme */
+/* Default / Crisp Daylight Engineering Paper */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0b0f14;
-  --surface: #11161d;
-  --surface-hover: #161d26;
-  --border: #1f2733;
-  --border-control: #57667a;
-  --text: #e6edf3;
-  --muted: #8b98a9;
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-text: #04130d;
-  --accent-soft: #0f241f;
-}
-
-/* Light theme */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #fafbfc;
-  --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --border: #e2e8f0;
-  --border-control: #7b8ba1;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #047857;
-  --accent-hover: #065f46;
-  --accent-text: #ffffff;
-  --accent-soft: #ecfdf5;
+  --bg: #f6f7f9;
+  --bg-elevated: #ffffff;
+  --bg-recessed: #eceff3;
+  --bg-inverse: #0f1b26;
+
+  --ink: #101820;
+  --ink-secondary: #3b4856;
+  --ink-muted: #52606f;
+
+  --accent: #124e82;
+  --accent-hover: #0c3a63;
+  --accent-ink: #f6f7f9;
+  --accent-wash: #e1ecf6;
+
+  --rule: #d3dae2;
+  --rule-subtle: #e1e6ec;
+  --rule-strong: #6e7d8c;
+
+  --inverse-ink: #f2f5f8;
+  --inverse-secondary: #b6c4d2;
+  --inverse-muted: #8fa2b5;
+  --inverse-accent: #7bb9e8;
+  --inverse-accent-ink: #0b151e;
+  --inverse-rule: #243647;
+  --inverse-surface: #172736;
+}
+
+/* Carbon-Slate Engineering Theme (Dark Mode) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f141a;
+  --bg-elevated: #151c24;
+  --bg-recessed: #19222c;
+  --bg-inverse: #142332;
+
+  --ink: #edf1f5;
+  --ink-secondary: #b0bdca;
+  --ink-muted: #8b9aa9;
+
+  --accent: #74b4e6;
+  --accent-hover: #95c8f0;
+  --accent-ink: #0b151e;
+  --accent-wash: #1a2e40;
+
+  --rule: #25313e;
+  --rule-subtle: #1d2732;
+  --rule-strong: #5d7083;
+
+  --inverse-ink: #edf1f5;
+  --inverse-secondary: #b8c8d8;
+  --inverse-muted: #8ea3b8;
+  --inverse-accent: #7bb9e8;
+  --inverse-accent-ink: #0b151e;
+  --inverse-rule: #253b52;
+  --inverse-surface: #1c3044;
 }
