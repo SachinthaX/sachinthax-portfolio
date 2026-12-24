@@ -8,10 +8,10 @@ Personal portfolio website built with Astro, TypeScript, and plain CSS.
 
 ## Tech Stack
 
-- **Framework:** Astro (`7.4.13`, static output)
+- **Framework:** Astro (`7.5.3`, static output)
 - **Language:** TypeScript (`5.9.3`)
-- **Styling:** Plain CSS with dark/light design tokens (`tokens.css`, `global.css`)
-- **Fonts:** Self-hosted variable `Inter` and `JetBrains Mono` via Fontsource
+- **Styling:** Plain CSS with light-first and dark design tokens (`tokens.css`, `global.css`)
+- **Fonts:** Self-hosted variable `Bricolage Grotesque`, `Source Sans 3`, and `Geist Mono` via Fontsource
 - **Assets:** Astro `astro:assets` (`sharp` for responsive AVIF/WebP image optimization)
 
 ## Requirements
@@ -38,34 +38,39 @@ npm run preview      # Preview dist/ locally
 
 ```text
 public/
+  .well-known/
+    security.txt              # RFC 9116 security contact metadata
+  apple-touch-icon.png        # 180x180 iOS touch icon
   favicon.svg                 # Custom "NS" monogram favicon
   og-image.png                # 1200x630 Open Graph / Twitter share card
   robots.txt                  # Crawler directives and sitemap location
+  site.webmanifest            # Web app manifest metadata
   sitemap.xml                 # Static XML sitemap
 src/
   assets/
     profile-photo.jpeg        # Source portrait optimized at build time
   components/
-    About.astro               # Bio and languages line
-    Contact.astro             # Contact links and location
-    Credentials.astro         # Certifications and education
-    Experience.astro          # Work experience timeline
-    Footer.astro              # Site footer
-    Hero.astro                # Hero intro, quick facts, and portrait card
+    About.astro               # Bio and languages specification
+    Contact.astro             # Contact links, copy-email action, and location
+    Credentials.astro         # Certifications and education register
+    Experience.astro          # Split-column engineering experience ledger
+    Footer.astro              # Site footer with back-to-top anchor
+    Hero.astro                # Asymmetric hero intro, portrait plate, and spec strip
     Icon.astro                # Inline SVG icons
-    Navbar.astro              # Sticky header, theme toggle, mobile menu
-    Projects.astro            # 2x2 project cards
-    Skills.astro              # 2x2 skill groups
+    Navbar.astro              # Sticky header, active section indicator, theme toggle, mobile menu
+    Projects.astro            # Structured engineering project dossiers
+    Skills.astro              # Four-group technical stack matrix
   data/
     content.ts                # Single source of truth for all site copy
   layouts/
-    BaseLayout.astro          # Head SEO/meta, font preloads, theme script, landmarks
+    BaseLayout.astro          # Head SEO/meta, JSON-LD graph, font preloads, theme script, landmarks
   pages/
     index.astro               # Main portfolio page
     404.astro                 # Not-found page
   styles/
-    tokens.css                # Design tokens (dark and light themes)
+    tokens.css                # Design tokens (light-first and dark themes)
     global.css                # Base styles, utilities, reduced-motion rules
+vercel.json                   # Production HTTP security headers, asset caching, preview noindex
 ```
 
 ## Editing Content
