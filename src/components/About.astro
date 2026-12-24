@@ -32,7 +32,7 @@ const [leadParagraph, ...bodyParagraphs] = paragraphs;
       </div>
     </div>
 
-    <div class="prose about-body">
+    <div class="about-body">
       {leadParagraph && <p class="about-lead">{leadParagraph}</p>}
       {bodyParagraphs.map((paragraph) => (
         <p class="about-paragraph">{paragraph}</p>
@@ -44,8 +44,8 @@ const [leadParagraph, ...bodyParagraphs] = paragraphs;
 <style>
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
-    gap: var(--space-12);
+    grid-template-columns: minmax(240px, 0.52fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 4.5vw, 4rem);
     align-items: start;
   }
 
@@ -99,6 +99,10 @@ const [leadParagraph, ...bodyParagraphs] = paragraphs;
     min-width: 0;
   }
 
+  .about-body p {
+    text-wrap: pretty;
+  }
+
   .about-lead {
     margin-bottom: 0;
     font-size: clamp(1.15rem, 1.65vw, 1.34375rem);
@@ -122,6 +126,10 @@ const [leadParagraph, ...bodyParagraphs] = paragraphs;
 
     .about-rail {
       gap: var(--space-6);
+    }
+
+    .about-body {
+      max-width: 68ch;
     }
 
     .languages-list {

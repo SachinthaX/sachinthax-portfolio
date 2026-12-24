@@ -27,7 +27,7 @@ const { id, heading, items } = Astro.props;
             <p class="ledger-period tabular">{item.period}</p>
           </div>
 
-          <ul class="ledger-bullets prose">
+          <ul class="ledger-bullets">
             {item.bullets.map((bullet) => (
               <li>{bullet}</li>
             ))}
@@ -45,8 +45,8 @@ const { id, heading, items } = Astro.props;
 
   .ledger-entry {
     display: grid;
-    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
-    gap: var(--space-6) var(--space-12);
+    grid-template-columns: minmax(240px, 0.52fr) minmax(0, 1fr);
+    gap: var(--space-6) clamp(2.5rem, 4.5vw, 4rem);
     padding-block: var(--space-8);
     border-bottom: 1px solid var(--rule);
   }
@@ -92,6 +92,7 @@ const { id, heading, items } = Astro.props;
   .ledger-bullets li {
     position: relative;
     padding-left: var(--space-6);
+    text-wrap: pretty;
   }
 
   .ledger-bullets li::before {
@@ -109,6 +110,10 @@ const { id, heading, items } = Astro.props;
       grid-template-columns: 1fr;
       gap: var(--space-5);
       padding-block: var(--space-6);
+    }
+
+    .ledger-bullets {
+      max-width: 68ch;
     }
   }
 </style>
