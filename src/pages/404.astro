@@ -16,20 +16,21 @@ const rootLinks = navigation.map((item) => ({
   includePersonSchema={false}
   brandHref="/"
   navLinks={rootLinks}
+  showBackToTop={false}
 >
-  <section
-    class="section not-found-section"
-    aria-labelledby="not-found-heading"
-  >
-    <div class="container">
-      <div class="card prose not-found-card">
+  <section class="band not-found-band" aria-labelledby="not-found-heading">
+    <div class="container not-found-layout">
+      <div class="not-found-code tabular" aria-hidden="true">
+        404
+      </div>
+      <div class="not-found-body prose">
         <h1 id="not-found-heading" class="not-found-title">
-          404 — Page not found
+          Page not found
         </h1>
         <p class="not-found-text">
           The page you are looking for does not exist or may have moved.
         </p>
-        <a href="/" class="button button-primary">
+        <a href="/" class="action-primary">
           Back to home
         </a>
       </div>
@@ -38,26 +39,47 @@ const rootLinks = navigation.map((item) => ({
 </BaseLayout>
 
 <style>
-  .not-found-section {
-    padding-top: var(--space-20);
-    padding-bottom: var(--space-20);
+  .not-found-band {
+    border-top: 0;
+    padding-block: var(--space-24);
   }
 
-  .not-found-card {
-    padding: var(--space-8);
+  .not-found-layout {
+    display: grid;
+    grid-template-columns: minmax(140px, 240px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--rule);
+  }
+
+  .not-found-code {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent);
   }
 
   .not-found-title {
-    margin-bottom: var(--space-3);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    margin-bottom: var(--space-4);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
   .not-found-text {
-    margin-bottom: var(--space-6);
-    color: var(--muted);
-    text-wrap: pretty;
+    margin-bottom: var(--space-8);
+    font-size: 1.0625rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .not-found-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
   }
 </style>
