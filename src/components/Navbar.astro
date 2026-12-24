@@ -27,7 +27,7 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
       <ul class="nav-list">
         {links.map((item) => (
           <li>
-            <a href={item.href} class="nav-link" data-nav-href={item.href}>
+            <a href={item.href} class="nav-link">
               {item.label}
             </a>
           </li>
@@ -406,9 +406,9 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
       if (scrollBottom >= docHeight - 24 && sections.length > 0) {
         activeId = sections[sections.length - 1].id;
       } else {
-        const triggerOffset = window.scrollY + 140;
+        const threshold = (header?.offsetHeight ?? 66) + 24;
         for (const section of sections) {
-          if (section.target.offsetTop <= triggerOffset) {
+          if (section.target.getBoundingClientRect().top <= threshold) {
             activeId = section.id;
           }
         }

@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+  scroll-padding-top: var(--nav-height);
   caret-color: var(--accent);
   scrollbar-color: var(--rule-strong) var(--bg);
   scrollbar-width: thin;
@@ -34,10 +34,6 @@ body {
 
 main {
   flex: 1 0 auto;
-}
-
-section {
-  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
 }
 
 h1,
@@ -252,8 +248,7 @@ html:not(.js) .js-only {
     transition:
       background-color var(--duration-fast) var(--ease-out-expo),
       border-color var(--duration-fast) var(--ease-out-expo),
-      color var(--duration-fast) var(--ease-out-expo),
-      transform var(--duration-fast) var(--ease-out-expo);
+      color var(--duration-fast) var(--ease-out-expo);
   }
 }
 
