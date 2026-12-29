@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { identity, navigation, siteMeta } from "../data/content";
+import { identity, navigation } from "../data/content";
 
 const rootLinks = navigation.map((item) => ({
   label: item.label,
@@ -11,7 +11,7 @@ const rootLinks = navigation.map((item) => ({
 <BaseLayout
   title={`404 — Page Not Found | ${identity.name}`}
   description="The requested page could not be found."
-  canonical={`${siteMeta.canonical}404`}
+  canonical={null}
   noindex={true}
   includePersonSchema={false}
   brandHref="/"
@@ -41,7 +41,7 @@ const rootLinks = navigation.map((item) => ({
 <style>
   .not-found-band {
     border-top: 0;
-    padding-block: var(--space-24);
+    padding-block: var(--space-20);
   }
 
   .not-found-layout {

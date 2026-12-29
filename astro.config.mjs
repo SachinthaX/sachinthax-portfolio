@@ -6,4 +6,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "ignore",
   compressHTML: true,
+  build: {
+    inlineStylesheets: "always",
+  },
 });

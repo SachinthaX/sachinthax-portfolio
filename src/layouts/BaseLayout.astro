@@ -1,10 +1,7 @@
 ---
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/source-sans-3";
-import "@fontsource-variable/geist-mono";
 import bricolageLatinWoff2 from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import sourceSansLatinWoff2 from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
-import geistMonoLatinWoff2 from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
@@ -21,7 +18,7 @@ import {
 interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
+  canonical?: string | null;
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
@@ -52,7 +49,7 @@ const [locality, countryName] = identity.location
   .split(",")
   .map((s) => s.trim());
 
-const structuredData = {
+const serializedStructuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -87,14 +84,16 @@ const structuredData = {
       address: {
         "@type": "PostalAddress",
         addressLocality: locality,
-        addressCountry: countryName === "Sri Lanka" ? "LK" : countryName,
+        ...(countryName && {
+          addressCountry: countryName === "Sri Lanka" ? "LK" : countryName,
+        }),
       },
       knowsLanguage: about.languages.map((lang) => lang.name),
       knowsAbout: skillGroups.flatMap((group) => group.items),
       sameAs: [identity.github, identity.linkedin],
     },
   ],
-};
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -103,6 +102,7 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="theme-color" content="#f6f7f9" />
 
     <script is:inline>
       (() => {
@@ -118,6 +118,13 @@ const structuredData = {
           // Ignore storage access errors
         }
         root.dataset.theme = theme;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute(
+            "content",
+            theme === "dark" ? "#0f141a" : "#f6f7f9",
+          );
+        }
       })();
     </script>
 
@@ -135,22 +142,14 @@ const structuredData = {
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href={geistMonoLatinWoff2}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
 
     <link rel="icon" type="image/svg+xml" href={siteMeta.favicon} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
 
     <meta name="description" content={description} />
     <meta name="author" content={identity.name} />
-    <meta name="theme-color" content="#f6f7f9" />
     <meta
       name="robots"
       content={noindex ? "noindex, follow" : "index, follow"}
@@ -161,7 +160,7 @@ const structuredData = {
     <meta property="og:site_name" content={siteMeta.siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -175,10 +174,7 @@ const structuredData = {
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     {includePersonSchema && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(structuredData)}
-      />
+      <script type="application/ld+json" set:html={serializedStructuredData} />
     )}
   </head>
   <body>
@@ -193,7 +189,7 @@ const structuredData = {
       links={navLinks}
     />
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 

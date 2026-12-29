@@ -68,8 +68,9 @@ src/
     index.astro               # Main portfolio page
     404.astro                 # Not-found page
   styles/
+    fonts.css                 # Latin-only self-hosted variable font declarations
     tokens.css                # Design tokens (light-first and dark themes)
-    global.css                # Base styles, utilities, reduced-motion rules
+    global.css                # Base styles, utilities, reduced-motion, and print rules
 vercel.json                   # Production HTTP security headers, asset caching, preview noindex
 ```
 
