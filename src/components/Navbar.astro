@@ -41,7 +41,8 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
         id="theme-toggle"
         class="control-icon theme-toggle"
         aria-pressed="false"
-        aria-label="Switch to dark theme"
+        aria-label="Dark theme"
+        title="Switch to dark theme"
       >
         <span class="theme-icon theme-icon-moon">
           <Icon name="moon" size={17} />
@@ -141,7 +142,7 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
     left: 0;
     right: 0;
     bottom: 8px;
-    height: 1.5px;
+    height: 2px;
     background-color: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
@@ -230,11 +231,6 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
       padding-block: 0;
     }
 
-    :global(html.js) .control-icon {
-      width: 44px;
-      height: 44px;
-    }
-
     :global(html.js) .menu-toggle {
       display: inline-flex;
     }
@@ -248,7 +244,8 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
       display: none;
       background-color: var(--bg);
       border-bottom: 1px solid var(--rule);
-      padding: var(--space-3) var(--space-4) var(--space-5);
+      box-shadow: var(--shadow-dropdown);
+      padding: var(--space-3) var(--space-2) var(--space-5);
       max-height: calc(100dvh - var(--nav-height));
       overflow-y: auto;
     }
@@ -279,8 +276,16 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
       color: var(--accent);
     }
 
-    :global(html.js) .nav-link:hover {
-      background-color: var(--bg-recessed);
+    @media (hover: hover) {
+      :global(html.js) .nav-link:not(.is-active):hover {
+        background-color: var(--bg-recessed);
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(html.js) .primary-nav {
+      padding-inline: var(--space-1);
     }
   }
 </style>
@@ -301,16 +306,19 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
   const syncThemeUI = (theme: "dark" | "light") => {
     document.documentElement.dataset.theme = theme;
     if (themeMeta) {
+      const bg = getComputedStyle(document.documentElement)
+        .getPropertyValue("--bg")
+        .trim();
       themeMeta.setAttribute(
         "content",
-        theme === "dark" ? "#0f141a" : "#f6f7f9",
+        bg || (theme === "dark" ? "#0f141a" : "#f6f7f9"),
       );
     }
     if (themeToggle) {
       const isDark = theme === "dark";
       themeToggle.setAttribute("aria-pressed", String(isDark));
       themeToggle.setAttribute(
-        "aria-label",
+        "title",
         isDark ? "Switch to light theme" : "Switch to dark theme",
       );
     }
@@ -349,10 +357,20 @@ const { brandName, brandHandle, brandHref = "#home", links } = Astro.props;
     setMenuOpen(!isOpen);
   });
 
-  nav?.querySelectorAll("a").forEach((link) => {
+  header?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       setMenuOpen(false);
     });
+  });
+
+  header?.addEventListener("focusout", (event) => {
+    if (
+      menuToggle?.getAttribute("aria-expanded") === "true" &&
+      event.relatedTarget instanceof Node &&
+      !header.contains(event.relatedTarget)
+    ) {
+      setMenuOpen(false);
+    }
   });
 
   document.addEventListener("keydown", (event) => {

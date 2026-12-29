@@ -10,12 +10,13 @@ interface Props {
 
 const { id, heading, paragraphs, languages } = Astro.props;
 const [leadParagraph, ...bodyParagraphs] = paragraphs;
+const headingId = `${id}-heading`;
 ---
 
-<section id={id} class="band band-recessed" aria-labelledby="about-heading">
+<section id={id} class="band band-recessed" aria-labelledby={headingId}>
   <div class="container about-grid">
     <div class="about-rail">
-      <h2 id="about-heading" class="section-heading">
+      <h2 id={headingId} class="section-heading">
         {heading}
       </h2>
 
@@ -129,7 +130,7 @@ const [leadParagraph, ...bodyParagraphs] = paragraphs;
     }
 
     .about-body {
-      max-width: 68ch;
+      max-width: var(--prose-max);
     }
 
     .languages-list {

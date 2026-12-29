@@ -36,6 +36,10 @@ main {
   flex: 1 0 auto;
 }
 
+main:focus:not(:focus-visible) {
+  outline: none;
+}
+
 h1,
 h2,
 h3,
@@ -110,6 +114,7 @@ svg {
   transform: translateY(-220%);
 }
 
+.skip-link:focus,
 .skip-link:focus-visible {
   transform: translateY(0);
 }
@@ -138,7 +143,7 @@ html:not(.js) .js-only {
 }
 
 .band {
-  padding-block: var(--space-20);
+  padding-block: var(--space-16);
   border-top: 1px solid var(--rule-subtle);
 }
 
@@ -163,7 +168,7 @@ html:not(.js) .js-only {
 
 @media (max-width: 767px) {
   .band {
-    padding-block: var(--space-16);
+    padding-block: var(--space-12);
   }
 }
 
@@ -187,7 +192,7 @@ html:not(.js) .js-only {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3) var(--space-8);
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-7);
 }
 
 .section-heading {
@@ -231,10 +236,10 @@ html:not(.js) .js-only {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius-control);
   background-color: transparent;
   color: var(--ink);
@@ -263,5 +268,60 @@ html:not(.js) .js-only {
     border-color: var(--accent);
     background-color: var(--accent-wash);
     color: var(--accent);
+  }
+}
+
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-recessed: #ffffff;
+    --bg-inverse: #ffffff;
+    --ink: #101820;
+    --ink-secondary: #2b3642;
+    --ink-muted: #4a5562;
+    --accent: #124e82;
+    --rule: #cbd5e1;
+    --rule-subtle: #cbd5e1;
+    --rule-strong: #64748b;
+    --inverse-ink: #101820;
+    --inverse-secondary: #2b3642;
+    --inverse-muted: #4a5562;
+    --inverse-accent: #124e82;
+    --inverse-rule: #cbd5e1;
+    --inverse-rule-strong: #64748b;
+    --inverse-surface: #ffffff;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #101820;
+    font-size: 11pt;
+  }
+
+  .skip-link,
+  .header-actions,
+  .hero-cta-group,
+  .copy-button,
+  .footer-top,
+  .primary-nav {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static !important;
+  }
+
+  .band {
+    padding-block: 1.5rem;
+  }
+
+  .hero-plate,
+  .ledger-entry,
+  .dossier-row,
+  .register-row {
+    break-inside: avoid;
   }
 }
