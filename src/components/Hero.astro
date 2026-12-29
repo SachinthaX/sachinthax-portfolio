@@ -5,7 +5,8 @@ import Icon from "./Icon.astro";
 import type { CtaLink, Identity } from "../data/content";
 
 interface Props {
-  headline: string;
+  greeting: string;
+  thesis: string;
   subheading: string;
   primaryCta: CtaLink;
   cvCta: CtaLink;
@@ -15,7 +16,8 @@ interface Props {
 }
 
 const {
-  headline,
+  greeting,
+  thesis,
   subheading,
   primaryCta,
   cvCta,
@@ -23,13 +25,6 @@ const {
   quickFacts,
   identity,
 } = Astro.props;
-
-const greetingPrefix = "Hi, I'm Nipuna Sachintha.";
-const hasGreetingSplit = headline.startsWith(`${greetingPrefix} `);
-const greetingLine = hasGreetingSplit ? greetingPrefix : headline;
-const thesisLine = hasGreetingSplit
-  ? headline.slice(greetingPrefix.length + 1)
-  : "";
 ---
 
 <section id="home" class="hero-section" aria-labelledby="hero-heading">
@@ -37,8 +32,8 @@ const thesisLine = hasGreetingSplit
     <div class="hero-grid">
       <div class="hero-editorial">
         <h1 id="hero-heading" class="hero-title">
-          <span class="hero-greeting">{greetingLine}</span>
-          {thesisLine && <span class="hero-thesis"> {thesisLine}</span>}
+          <span class="hero-greeting">{greeting}</span>
+          {thesis && <span class="hero-thesis"> {thesis}</span>}
         </h1>
 
         <p class="hero-subheading">{subheading}</p>
@@ -104,6 +99,7 @@ const thesisLine = hasGreetingSplit
             src={profilePhoto}
             width={440}
             height={550}
+            sizes="(max-width: 460px) calc(100vw - 56px), (max-width: 760px) 376px, 344px"
             formats={["avif", "webp"]}
             layout="constrained"
             fit="cover"
@@ -122,7 +118,7 @@ const thesisLine = hasGreetingSplit
       </figure>
     </div>
 
-    <div class="hero-spec" aria-label="Focus areas and availability">
+    <div class="hero-spec">
       <div class="spec-block">
         <span class="spec-label">Focus</span>
         <ul class="spec-facts">
@@ -152,8 +148,8 @@ const thesisLine = hasGreetingSplit
 
 <style>
   .hero-section {
-    padding-top: var(--space-12);
-    padding-bottom: var(--space-16);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-14);
   }
 
   .hero-grid {
@@ -314,7 +310,7 @@ const thesisLine = hasGreetingSplit
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: var(--space-6) var(--space-10);
-    margin-top: var(--space-12);
+    margin-top: var(--space-10);
     padding-top: var(--space-6);
     border-top: 1px solid var(--rule);
   }
@@ -380,33 +376,37 @@ const thesisLine = hasGreetingSplit
     background-color: var(--accent);
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 960px) {
     .hero-section {
-      padding-top: var(--space-10);
+      padding-top: var(--space-8);
       padding-bottom: var(--space-12);
     }
 
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 310px);
+      gap: var(--space-8);
+    }
+
+    .hero-spec {
+      grid-template-columns: 1fr;
+      margin-top: var(--space-8);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 760px) {
     .hero-grid {
       grid-template-columns: 1fr;
       gap: var(--space-10);
     }
 
     .hero-plate {
-      max-width: 360px;
-    }
-
-    .hero-spec {
-      grid-template-columns: 1fr;
-      margin-top: var(--space-10);
-      gap: var(--space-6);
+      width: 100%;
+      max-width: 400px;
     }
   }
 
   @media (max-width: 520px) {
-    .hero-plate {
-      max-width: 100%;
-    }
-
     .spec-facts {
       flex-direction: column;
       gap: var(--space-1);

@@ -8,12 +8,13 @@ interface Props {
 }
 
 const { id, heading, items } = Astro.props;
+const headingId = `${id}-heading`;
 ---
 
-<section id={id} class="band" aria-labelledby="experience-heading">
+<section id={id} class="band" aria-labelledby={headingId}>
   <div class="container">
     <div class="section-head">
-      <h2 id="experience-heading" class="section-heading">
+      <h2 id={headingId} class="section-heading">
         {heading}
       </h2>
     </div>
@@ -47,7 +48,7 @@ const { id, heading, items } = Astro.props;
     display: grid;
     grid-template-columns: minmax(240px, 0.52fr) minmax(0, 1fr);
     gap: var(--space-6) clamp(2.5rem, 4.5vw, 4rem);
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--rule);
   }
 
@@ -99,9 +100,9 @@ const { id, heading, items } = Astro.props;
     content: "";
     position: absolute;
     left: 0;
-    top: 0.82em;
+    top: 0.8em;
     width: 12px;
-    height: 1.5px;
+    height: 2px;
     background-color: var(--accent);
   }
 
@@ -109,11 +110,11 @@ const { id, heading, items } = Astro.props;
     .ledger-entry {
       grid-template-columns: 1fr;
       gap: var(--space-5);
-      padding-block: var(--space-6);
+      padding-block: var(--space-5);
     }
 
     .ledger-bullets {
-      max-width: 68ch;
+      max-width: var(--prose-max);
     }
   }
 </style>

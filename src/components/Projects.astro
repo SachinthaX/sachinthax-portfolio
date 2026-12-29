@@ -8,12 +8,13 @@ interface Props {
 }
 
 const { id, heading, items } = Astro.props;
+const headingId = `${id}-heading`;
 ---
 
-<section id={id} class="band band-projects" aria-labelledby="projects-heading">
+<section id={id} class="band band-projects" aria-labelledby={headingId}>
   <div class="container">
     <div class="section-head">
-      <h2 id="projects-heading" class="section-heading">
+      <h2 id={headingId} class="section-heading">
         {heading}
       </h2>
     </div>
@@ -59,22 +60,8 @@ const { id, heading, items } = Astro.props;
       );
     align-items: start;
     gap: var(--space-5) var(--space-10);
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--rule);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .dossier-row {
-      transition: background-color var(--duration-base) var(--ease-out-expo);
-    }
-  }
-
-  @media (hover: hover) and (min-width: 768px) {
-    .dossier-row:hover {
-      background-color: var(--bg);
-      padding-inline: var(--space-4);
-      margin-inline: calc(-1 * var(--space-4));
-    }
   }
 
   .dossier-identity {
@@ -142,7 +129,7 @@ const { id, heading, items } = Astro.props;
     .dossier-row {
       grid-template-columns: 1fr;
       gap: var(--space-4);
-      padding-block: var(--space-6);
+      padding-block: var(--space-5);
     }
   }
 </style>

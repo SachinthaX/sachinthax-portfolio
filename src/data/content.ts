@@ -103,7 +103,8 @@ export const navigation: NavLink[] = [
 ];
 
 export const hero = {
-  headline: "Hi, I'm Nipuna Sachintha. I build and deploy web applications.",
+  greeting: "Hi, I'm Nipuna Sachintha.",
+  thesis: "I build and deploy web applications.",
   subheading:
     "IT graduate from Sri Lanka. I enjoy turning ideas into reliable products, from writing the code to deploying and maintaining it.",
   primaryCta: {
